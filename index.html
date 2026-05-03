@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Vocabulary Lab | 物理英文詞彙學習</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', 'Noto Sans TC', sans-serif; }
+    .zh { font-family: 'Noto Sans TC', sans-serif; }
+    .card { transition: transform .22s ease, box-shadow .22s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 24px 48px -22px rgba(15, 23, 42, .35); }
+    .hero-bg { background: radial-gradient(circle at top left, rgba(125, 211, 252, .35), transparent 32%), linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #7c3aed 100%); }
+    .speak-btn:active, .practice-btn:active { transform: scale(.94); }
+    .pulse-ring { animation: pulse 1s ease-out infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, .55); }
+      100% { box-shadow: 0 0 0 18px rgba(59, 130, 246, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <header class="hero-bg text-white">
+    <div class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <nav class="mb-10 flex items-center justify-between gap-4">
+        <div class="text-lg font-black tracking-tight">Physics Vocabulary Lab</div>
+        <a href="#words" class="rounded-full bg-white/15 px-4 py-2 text-sm font-bold backdrop-blur hover:bg-white/25">Start Learning</a>
+      </nav>
+      <div class="grid items-center gap-8 md:grid-cols-[1.25fr_.75fr]">
+        <div>
+          <p class="mb-3 text-sm font-bold uppercase tracking-[.28em] text-cyan-200">For students moving into international school</p>
+          <h1 class="max-w-3xl text-4xl font-black leading-tight md:text-6xl">Learn physics English with Chinese meaning, examples, and sound.</h1>
+          <p class="zh mt-5 max-w-2xl text-lg leading-relaxed text-white/85">給英文不是母語、但需要在國際學校學物理的學生。先理解中文意思，再練英文發音與例句。</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button id="practiceButton" class="practice-btn rounded-full bg-cyan-300 px-5 py-3 font-black text-slate-950 shadow-lg shadow-cyan-950/20 hover:bg-cyan-200" type="button">Random Practice</button>
+            <a href="#words" class="rounded-full border border-white/30 px-5 py-3 font-black text-white hover:bg-white/10">Browse Words</a>
+          </div>
+        </div>
+        <div class="rounded-[2rem] border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur">
+          <div class="text-6xl">⚡ 🧲 🌊</div>
+          <p class="mt-5 text-2xl font-black">Motion → Force → Energy</p>
+          <p class="zh mt-2 text-white/80">用分類方式記單字，比只背列表更容易。</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-6">
+    <section class="-mt-8 rounded-[2rem] bg-white p-4 shadow-xl shadow-slate-200/70 md:p-5">
+      <div class="grid gap-3 lg:grid-cols-[1fr_auto_auto] lg:items-center">
+        <input id="search" class="w-full rounded-2xl border border-slate-200 px-5 py-4 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" type="text" placeholder="🔍 Search English / Chinese / category" />
+        <select id="category" class="rounded-2xl border border-slate-200 px-5 py-4 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+          <option value="all">All categories</option>
+        </select>
+        <div class="flex items-center gap-3 rounded-2xl bg-slate-100 px-4 py-3">
+          <span class="zh text-sm font-bold text-slate-500">語速</span>
+          <input id="rate" type="range" min="0.55" max="1.15" step="0.05" value="0.82" />
+          <span id="rateVal" class="font-mono text-sm font-bold text-slate-600">0.82x</span>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p id="count" class="text-sm font-bold text-slate-500"></p>
+        <p class="zh text-sm text-slate-500">點擊 🔊 聽單字；點擊 🎧 聽完整例句。</p>
+      </div>
+    </section>
+
+    <section id="practice" class="mt-8 grid gap-4 rounded-[2rem] bg-slate-900 p-6 text-white md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <p class="text-sm font-black uppercase tracking-[.25em] text-cyan-300">Quick Practice</p>
+        <h2 id="practiceWord" class="mt-2 text-3xl font-black">Press Random Practice</h2>
+        <p id="practiceMeaning" class="zh mt-2 text-white/75">按上方按鈕，隨機抽一個物理單字來複習。</p>
+      </div>
+      <button id="practiceSpeak" class="speak-btn h-14 w-14 rounded-full bg-white text-2xl text-slate-950 disabled:cursor-not-allowed disabled:opacity-40" type="button" disabled>🔊</button>
+    </section>
+
+    <section class="py-10">
+      <div id="words" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+      <p id="empty" class="zh hidden py-16 text-center text-slate-400">沒有找到符合的單字。</p>
+    </section>
+  </main>
+
+  <footer class="zh px-6 pb-10 text-center text-sm text-slate-400">Built for bilingual physics vocabulary learning · Uses browser speech synthesis</footer>
+
+  <script>
+    const words = [
+      { en: 'Motion', zh: '運動', category: 'Motion', emoji: '🏃', example: 'Motion means an object changes position over time.', note: '物體的位置隨時間改變。' },
+      { en: 'Distance', zh: '距離', category: 'Motion', emoji: '📏', example: 'The runner covered a distance of 100 meters.', note: '物體移動路徑的總長度，沒有方向。' },
+      { en: 'Displacement', zh: '位移', category: 'Motion', emoji: '↗️', example: 'Displacement includes size and direction.', note: '從起點到終點的直線變化，有方向。' },
+      { en: 'Speed', zh: '速度（速率）', category: 'Motion', emoji: '💨', example: 'Speed is distance divided by time.', note: '物體移動快慢，通常沒有方向。' },
+      { en: 'Velocity', zh: '速度（有方向）', category: 'Motion', emoji: '➡️', example: 'Velocity is speed in a certain direction.', note: '有方向的速度。' },
+      { en: 'Acceleration', zh: '加速度', category: 'Motion', emoji: '🚀', example: 'Acceleration means velocity changes with time.', note: '速度隨時間改變的快慢。' },
+      { en: 'Time', zh: '時間', category: 'Motion', emoji: '⏱️', example: 'We measure time in seconds.', note: '常用單位是 second。' },
+      { en: 'Position', zh: '位置', category: 'Motion', emoji: '📍', example: 'Position tells where an object is.', note: '描述物體在哪裡。' },
+      { en: 'Direction', zh: '方向', category: 'Motion', emoji: '🧭', example: 'North and east are directions.', note: '描述朝哪邊。' },
+      { en: 'Scalar', zh: '標量', category: 'Motion', emoji: '🔢', example: 'Mass and speed are scalar quantities.', note: '只有大小，沒有方向的量。' },
+      { en: 'Vector', zh: '向量', category: 'Motion', emoji: '↘️', example: 'Force and velocity are vectors.', note: '有大小也有方向的量。' },
+      { en: 'Uniform motion', zh: '勻速運動', category: 'Motion', emoji: '➖', example: 'Uniform motion has constant speed.', note: '速度保持不變的運動。' },
+      { en: 'Non-uniform motion', zh: '非勻速運動', category: 'Motion', emoji: '📈', example: 'A car speeding up has non-uniform motion.', note: '速度會改變的運動。' },
+      { en: 'Average speed', zh: '平均速度（速率）', category: 'Motion', emoji: '⌀', example: 'Average speed is total distance divided by total time.', note: '總距離除以總時間。' },
+      { en: 'Instantaneous speed', zh: '瞬時速度', category: 'Motion', emoji: '⚡', example: 'A speedometer shows instantaneous speed.', note: '某一瞬間的速度。' },
+      { en: 'Deceleration', zh: '減速度', category: 'Motion', emoji: '🛑', example: 'Braking causes deceleration.', note: '速度變慢。' },
+      { en: 'Relative motion', zh: '相對運動', category: 'Motion', emoji: '🚆', example: 'Motion can look different from another observer.', note: '從不同觀察者看，運動可能不同。' },
+      { en: 'Frame of reference', zh: '參考系', category: 'Motion', emoji: '🪟', example: 'A frame of reference is used to describe motion.', note: '用來描述位置和運動的基準。' },
+      { en: 'Force', zh: '力', category: 'Forces', emoji: '💪', example: 'A force can push or pull an object.', note: '可以改變物體運動狀態的推或拉。' },
+      { en: 'Net force', zh: '合力', category: 'Forces', emoji: '∑F', example: 'Net force is the total force on an object.', note: '作用在物體上的總力。' },
+      { en: 'Balanced force', zh: '平衡力', category: 'Forces', emoji: '⚖️', example: 'Balanced forces do not change motion.', note: '合力為零。' },
+      { en: 'Unbalanced force', zh: '非平衡力', category: 'Forces', emoji: '↔️', example: 'Unbalanced forces can cause acceleration.', note: '合力不為零。' },
+      { en: 'Gravity', zh: '重力', category: 'Forces', emoji: '🌍', example: 'Gravity pulls objects toward Earth.', note: '地球吸引物體的力。' },
+      { en: 'Gravitational force', zh: '萬有引力', category: 'Forces', emoji: '🪐', example: 'Gravitational force acts between masses.', note: '有質量的物體之間互相吸引。' },
+      { en: 'Friction', zh: '摩擦力', category: 'Forces', emoji: '🛞', example: 'Friction opposes motion.', note: '阻礙相對運動的力。' },
+      { en: 'Air resistance', zh: '空氣阻力', category: 'Forces', emoji: '🍃', example: 'Air resistance slows a falling paper.', note: '空氣造成的阻力。' },
+      { en: 'Normal force', zh: '支持力', category: 'Forces', emoji: '⬆️', example: 'The table gives a normal force to the book.', note: '表面支撐物體的力。' },
+      { en: 'Tension', zh: '張力', category: 'Forces', emoji: '🪢', example: 'Tension acts along a rope.', note: '繩子或線拉緊時的力。' },
+      { en: 'Applied force', zh: '外力', category: 'Forces', emoji: '✋', example: 'A hand can apply a force to a box.', note: '外界施加在物體上的力。' },
+      { en: 'Mass', zh: '質量', category: 'Forces', emoji: '⚫', example: 'Mass is the amount of matter in an object.', note: '物體含有多少物質。' },
+      { en: 'Weight', zh: '重量', category: 'Forces', emoji: '🏋️', example: 'Weight is the force of gravity on an object.', note: '重力作用在物體上的力。' },
+      { en: 'Inertia', zh: '慣性', category: 'Forces', emoji: '🧱', example: 'Inertia resists changes in motion.', note: '物體保持原本運動狀態的性質。' },
+      { en: 'Momentum', zh: '動量', category: 'Forces', emoji: '🎳', example: 'Momentum depends on mass and velocity.', note: '質量與速度有關的運動量。' },
+      { en: 'Impulse', zh: '衝量', category: 'Forces', emoji: '💥', example: 'Impulse changes momentum.', note: '力作用一段時間造成動量改變。' },
+      { en: 'Energy', zh: '能量', category: 'Energy & Work', emoji: '⚡', example: 'Energy is the ability to do work.', note: '做功的能力。' },
+      { en: 'Kinetic energy', zh: '動能', category: 'Energy & Work', emoji: '🏎️', example: 'A moving car has kinetic energy.', note: '運動中的物體具有的能量。' },
+      { en: 'Potential energy', zh: '勢能', category: 'Energy & Work', emoji: '⛰️', example: 'A raised object has potential energy.', note: '因位置或形變儲存的能量。' },
+      { en: 'Gravitational potential energy', zh: '重力勢能', category: 'Energy & Work', emoji: '🏔️', example: 'A book on a shelf has gravitational potential energy.', note: '因高度而具有的勢能。' },
+      { en: 'Elastic potential energy', zh: '彈性勢能', category: 'Energy & Work', emoji: '🏹', example: 'A stretched rubber band stores elastic potential energy.', note: '彈性形變儲存的能量。' },
+      { en: 'Mechanical energy', zh: '機械能', category: 'Energy & Work', emoji: '⚙️', example: 'Mechanical energy is kinetic plus potential energy.', note: '動能與勢能的總和。' },
+      { en: 'Work', zh: '功', category: 'Energy & Work', emoji: '📦', example: 'Work is done when a force moves an object.', note: '力使物體移動時做功。' },
+      { en: 'Work done', zh: '做功', category: 'Energy & Work', emoji: '✅', example: 'Work done equals force times distance.', note: '常見公式是 W = Fd。' },
+      { en: 'Power', zh: '功率', category: 'Energy & Work', emoji: '🔋', example: 'Power is work done per second.', note: '單位時間內做功多少。' },
+      { en: 'Efficiency', zh: '效率', category: 'Energy & Work', emoji: '📊', example: 'Efficiency compares useful output to input.', note: '有用輸出能量占輸入能量的比例。' },
+      { en: 'Length', zh: '長度', category: 'Measurement & Properties', emoji: '📐', example: 'Length can be measured in meters.', note: '測量長短。' },
+      { en: 'Area', zh: '面積', category: 'Measurement & Properties', emoji: '⬛', example: 'Area measures the size of a surface.', note: '表面的大小。' },
+      { en: 'Volume', zh: '體積', category: 'Measurement & Properties', emoji: '🧊', example: 'Volume measures space occupied by an object.', note: '物體占有的空間。' },
+      { en: 'Density', zh: '密度', category: 'Measurement & Properties', emoji: '🪨', example: 'Density is mass divided by volume.', note: '質量除以體積。' },
+      { en: 'Pressure', zh: '壓強', category: 'Measurement & Properties', emoji: '👇', example: 'Pressure is force per unit area.', note: '單位面積上受到的力。' },
+      { en: 'Temperature', zh: '溫度', category: 'Heat & Temperature', emoji: '🌡️', example: 'Temperature tells how hot or cold something is.', note: '表示冷熱程度。' },
+      { en: 'Heat', zh: '熱量', category: 'Heat & Temperature', emoji: '🔥', example: 'Heat flows from hot objects to cold objects.', note: '因溫度差而傳遞的能量。' },
+      { en: 'Thermal energy', zh: '熱能', category: 'Heat & Temperature', emoji: '♨️', example: 'Thermal energy is related to particle motion.', note: '和粒子運動有關的內部能量。' },
+      { en: 'Conduction', zh: '傳導', category: 'Heat & Temperature', emoji: '🥄', example: 'Heat moves through metal by conduction.', note: '熱在物體內直接傳遞。' },
+      { en: 'Convection', zh: '對流', category: 'Heat & Temperature', emoji: '🌪️', example: 'Warm air rises by convection.', note: '流體移動造成熱傳遞。' },
+      { en: 'Radiation', zh: '輻射', category: 'Heat & Temperature', emoji: '☀️', example: 'The Sun transfers energy by radiation.', note: '不需介質也能傳遞能量。' },
+      { en: 'Expansion', zh: '膨脹', category: 'Heat & Temperature', emoji: '🎈', example: 'Most materials expand when heated.', note: '受熱後變大。' },
+      { en: 'Contraction', zh: '收縮', category: 'Heat & Temperature', emoji: '🧩', example: 'Materials contract when cooled.', note: '冷卻後變小。' },
+      { en: 'Wave', zh: '波', category: 'Waves & Sound', emoji: '🌊', example: 'A wave transfers energy.', note: '傳遞能量的擾動。' },
+      { en: 'Mechanical wave', zh: '機械波', category: 'Waves & Sound', emoji: '〰️', example: 'A mechanical wave needs a medium.', note: '需要介質傳播的波。' },
+      { en: 'Frequency', zh: '頻率', category: 'Waves & Sound', emoji: '🔁', example: 'Frequency is the number of waves per second.', note: '每秒振動或波的次數。' },
+      { en: 'Wavelength', zh: '波長', category: 'Waves & Sound', emoji: '↔️', example: 'Wavelength is the distance between two crests.', note: '相鄰波峰之間的距離。' },
+      { en: 'Amplitude', zh: '振幅', category: 'Waves & Sound', emoji: '↕️', example: 'Amplitude shows the size of a wave.', note: '波振動的最大位移。' },
+      { en: 'Period', zh: '週期', category: 'Waves & Sound', emoji: '⏲️', example: 'Period is the time for one complete wave.', note: '完成一次振動所需時間。' },
+      { en: 'Sound', zh: '聲音', category: 'Waves & Sound', emoji: '🔊', example: 'Sound is a mechanical wave.', note: '聲音需要介質傳播。' },
+      { en: 'Pitch', zh: '音調', category: 'Waves & Sound', emoji: '🎵', example: 'Higher frequency means higher pitch.', note: '聲音高低，與頻率有關。' },
+      { en: 'Volume (loudness)', zh: '音量', category: 'Waves & Sound', emoji: '📢', example: 'Larger amplitude usually means louder sound.', note: '聲音大小，與振幅有關。' },
+      { en: 'Echo', zh: '回聲', category: 'Waves & Sound', emoji: '🏔️', example: 'An echo is reflected sound.', note: '聲音反射後再次聽到。' },
+      { en: 'Electric current', zh: '電流', category: 'Electricity', emoji: '🔌', example: 'Electric current is the flow of charge.', note: '電荷的流動。' },
+      { en: 'Voltage', zh: '電壓', category: 'Electricity', emoji: '🔋', example: 'Voltage pushes electric charges through a circuit.', note: '推動電荷流動的電位差。' },
+      { en: 'Resistance', zh: '電阻', category: 'Electricity', emoji: '⛔', example: 'Resistance opposes electric current.', note: '阻礙電流流動。' },
+      { en: 'Circuit', zh: '電路', category: 'Electricity', emoji: '🔁', example: 'A circuit is a path for current.', note: '電流流動的路徑。' },
+      { en: 'Series circuit', zh: '串聯電路', category: 'Electricity', emoji: '串', example: 'Components in a series circuit share one path.', note: '元件依序連接，只有一條路徑。' },
+      { en: 'Parallel circuit', zh: '並聯電路', category: 'Electricity', emoji: '並', example: 'A parallel circuit has more than one path.', note: '有多條電流路徑。' },
+      { en: 'Battery', zh: '電池', category: 'Electricity', emoji: '🪫', example: 'A battery provides electrical energy.', note: '提供電能。' },
+      { en: 'Switch', zh: '開關', category: 'Electricity', emoji: '🎚️', example: 'A switch opens or closes a circuit.', note: '控制電路通或斷。' },
+      { en: 'Conductor', zh: '導體', category: 'Electricity', emoji: '🧲', example: 'Copper is a good conductor.', note: '容易讓電流通過的材料。' },
+      { en: 'Insulator', zh: '絕緣體', category: 'Electricity', emoji: '🧤', example: 'Rubber is an insulator.', note: '不容易讓電流通過的材料。' },
+      { en: 'Magnet', zh: '磁鐵', category: 'Magnetism', emoji: '🧲', example: 'A magnet attracts iron.', note: '能吸引鐵等材料。' },
+      { en: 'Magnetic field', zh: '磁場', category: 'Magnetism', emoji: '🌀', example: 'A magnetic field surrounds a magnet.', note: '磁力作用的空間。' },
+      { en: 'Magnetic force', zh: '磁力', category: 'Magnetism', emoji: '✨', example: 'Magnetic force can attract or repel.', note: '磁場造成的吸引或排斥力。' },
+      { en: 'North pole', zh: '北極', category: 'Magnetism', emoji: 'N', example: 'A magnet has a north pole.', note: '磁鐵的一端。' },
+      { en: 'South pole', zh: '南極', category: 'Magnetism', emoji: 'S', example: 'Opposite magnetic poles attract.', note: '磁鐵的另一端。' }
+    ];
+
+    const categoryColors = {
+      Motion: 'from-sky-400 to-blue-600',
+      Forces: 'from-rose-400 to-red-600',
+      'Energy & Work': 'from-amber-400 to-orange-600',
+      'Measurement & Properties': 'from-emerald-400 to-teal-600',
+      'Heat & Temperature': 'from-fuchsia-400 to-pink-600',
+      'Waves & Sound': 'from-cyan-400 to-indigo-600',
+      Electricity: 'from-violet-400 to-purple-700',
+      Magnetism: 'from-slate-500 to-slate-800'
+    };
+
+    let voices = [];
+    let currentPracticeWord = null;
+    const grid = document.querySelector('#words');
+    const empty = document.querySelector('#empty');
+    const count = document.querySelector('#count');
+    const search = document.querySelector('#search');
+    const category = document.querySelector('#category');
+    const rate = document.querySelector('#rate');
+    const rateVal = document.querySelector('#rateVal');
+    const practiceWord = document.querySelector('#practiceWord');
+    const practiceMeaning = document.querySelector('#practiceMeaning');
+    const practiceSpeak = document.querySelector('#practiceSpeak');
+
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speak(text, button) {
+      if (!('speechSynthesis' in window)) {
+        alert('Your browser does not support speech synthesis.');
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = Number(rate.value);
+      utterance.pitch = 1;
+      const voice = voices.find((item) => /^en[-_]US/i.test(item.lang) && /(Google|Microsoft|Natural|Samantha)/i.test(item.name)) || voices.find((item) => /^en/i.test(item.lang));
+      if (voice) utterance.voice = voice;
+      if (button) {
+        button.classList.add('pulse-ring', 'bg-blue-600', 'text-white');
+        utterance.onend = utterance.onerror = () => button.classList.remove('pulse-ring', 'bg-blue-600', 'text-white');
+      }
+      speechSynthesis.speak(utterance);
+    }
+
+    function populateCategories() {
+      [...new Set(words.map((word) => word.category))].forEach((name) => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        category.appendChild(option);
+      });
+    }
+
+    function cardTemplate(word, index) {
+      const color = categoryColors[word.category];
+      return `
+        <article class="card overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-lg shadow-slate-200/60">
+          <div class="bg-gradient-to-br ${color} p-5 text-white">
+            <div class="flex items-start justify-between gap-4">
+              <div class="text-5xl font-black leading-none drop-shadow">${word.emoji}</div>
+              <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-black backdrop-blur">#${String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <p class="mt-5 text-xs font-black uppercase tracking-[.2em] text-white/75">${word.category}</p>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <h3 class="truncate text-2xl font-black text-slate-900">${word.en}</h3>
+                <p class="zh mt-1 text-xl font-black text-blue-700">${word.zh}</p>
+              </div>
+              <button class="speak-btn shrink-0 rounded-full bg-blue-50 px-3 py-3 text-xl text-blue-700 hover:bg-blue-100" type="button" data-say="${word.en.replace(/"/g, '&quot;')}" aria-label="Play ${word.en}">🔊</button>
+            </div>
+            <div class="mt-4 rounded-2xl bg-slate-50 p-4">
+              <div class="mb-1 text-[11px] font-black uppercase tracking-wider text-slate-400">Example</div>
+              <p class="text-sm font-semibold leading-relaxed text-slate-700">${word.example}</p>
+            </div>
+            <p class="zh mt-3 text-sm leading-relaxed text-slate-600">${word.note}</p>
+            <button class="mt-4 w-full rounded-xl bg-slate-100 py-3 text-sm font-black text-slate-600 hover:bg-blue-100 hover:text-blue-700" type="button" data-sentence="${`${word.en}. ${word.example}`.replace(/"/g, '&quot;')}">🎧 Hear full example</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function getFilteredWords() {
+      const query = search.value.trim().toLowerCase();
+      return words.filter((word) => {
+        const matchesCategory = category.value === 'all' || word.category === category.value;
+        const matchesSearch = !query || word.en.toLowerCase().includes(query) || word.zh.includes(query) || word.category.toLowerCase().includes(query) || word.note.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+    }
+
+    function render() {
+      const filtered = getFilteredWords();
+      count.textContent = `${filtered.length} / ${words.length} words`;
+      empty.classList.toggle('hidden', filtered.length !== 0);
+      grid.innerHTML = filtered.map(cardTemplate).join('');
+      grid.querySelectorAll('[data-say]').forEach((button) => button.addEventListener('click', () => speak(button.dataset.say, button)));
+      grid.querySelectorAll('[data-sentence]').forEach((button) => button.addEventListener('click', () => speak(button.dataset.sentence, button)));
+    }
+
+    function showRandomPractice() {
+      const filtered = getFilteredWords();
+      const source = filtered.length ? filtered : words;
+      currentPracticeWord = source[Math.floor(Math.random() * source.length)];
+      practiceWord.textContent = currentPracticeWord.en;
+      practiceMeaning.textContent = `${currentPracticeWord.zh} — ${currentPracticeWord.example}`;
+      practiceSpeak.disabled = false;
+      speak(currentPracticeWord.en, practiceSpeak);
+      document.querySelector('#practice').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    search.addEventListener('input', render);
+    category.addEventListener('change', render);
+    rate.addEventListener('input', () => {
+      rateVal.textContent = `${Number(rate.value).toFixed(2)}x`;
+    });
+    document.querySelector('#practiceButton').addEventListener('click', showRandomPractice);
+    practiceSpeak.addEventListener('click', () => {
+      if (currentPracticeWord) speak(currentPracticeWord.en, practiceSpeak);
+    });
+
+    populateCategories();
+    render();
+  </script>
+</body>
+</html>
